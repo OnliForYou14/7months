@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>7 Months of Us — Evana</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;600;800&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fff7ff;
+      --accent:#ff6fcf;
+      --accent-2:#ffd166;
+      --muted:#6b6b7a;
+      --glass: rgba(255,255,255,0.6);
+      --card-shadow: 0 8px 30px rgba(15,10,30,0.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Nunito,system-ui,Segoe UI,Roboto; background:linear-gradient(180deg,var(--bg),#fff); color:#2b2b35}
+    .app{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto}
+    header{display:flex;align-items:center;justify-content:space-between;padding:20px 28px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:white;font-weight:800;font-family:Dancing Script;font-size:18px;box-shadow:var(--card-shadow)}
+    nav{display:flex;gap:12px}
+    nav button{background:transparent;border:none;padding:8px 12px;border-radius:12px;font-weight:700;cursor:pointer}
+    nav button.active{background:rgba(255,255,255,0.7);box-shadow:var(--card-shadow)}
+
+    main{padding:28px;display:flex;align-items:center;justify-content:center}
+    .stage{width:min(980px,95%);min-height:520px;background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(255,255,255,0.85));backdrop-filter:blur(6px);border-radius:22px;padding:28px;box-shadow:var(--card-shadow);position:relative;overflow:hidden}
+
+    /* pages */
+    .page{position:absolute;inset:28px;opacity:0;transform:translateY(18px) scale(.995);transition:all .45s cubic-bezier(.2,.9,.25,1);pointer-events:none;padding:24px;overflow:auto}
+    .page.show{opacity:1;transform:none;pointer-events:auto}
+
+    /* Playful header on homepage */
+    .home-hero{display:flex;align-items:center;gap:20px}
+    .hero-text h1{font-family:Dancing Script;font-size:48px;margin:0;color:#2b2b35}
+    .hero-text p{margin:6px 0 0;color:var(--muted)}
+    .sparkle{font-size:44px}
+
+    /* cards */
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+    .card{background:var(--glass);padding:16px;border-radius:14px;box-shadow:var(--card-shadow)}
+
+    /* timeline */
+    .timeline{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+    .timeline-item{display:flex;gap:12px;align-items:flex-start}
+    .dot{width:14px;height:14px;border-radius:50%;background:var(--accent)}
+
+    /* letter */
+    .letter{background:linear-gradient(180deg,#fff, #fffef8);padding:22px;border-radius:14px;margin-top:12px}
+    .letter p{line-height:1.5;margin:8px 0}
+
+    /* mini-interactive */
+    .reveal{display:inline-block;padding:10px 14px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;font-weight:800;cursor:pointer;border:none}
+
+    footer{padding:18px 28px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* small screens */
+    @media (max-width:720px){
+      .grid{grid-template-columns:1fr}
+      .hero-text h1{font-size:36px}
+    }
+
+    /* confetti canvas sits behind stage */
+    canvas.confetti{position:absolute;inset:0;pointer-events:none}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">Ev</div>
+        <div>
+          <div style="font-weight:800">7 Months of Us</div>
+          <div style="font-size:12px;color:var(--muted)">For Evana — playful edition</div>
+        </div>
+      </div>
+      <nav aria-label="Main navigation">
+        <button class="navbtn active" data-target="home">Home</button>
+        <button class="navbtn" data-target="timeline">Timeline</button>
+        <button class="navbtn" data-target="letter">Letter</button>
+        <button class="navbtn" data-target="wishes">Wishes</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="stage" role="region">
+        <canvas class="confetti" id="confetti"></canvas>
+
+        <section id="home" class="page show">
+          <div class="home-hero">
+            <div style="flex:1">
+              <div class="hero-text">
+                <h1>hey Evana ✨</h1>
+                <p>seven months, countless smiles — and this tiny webpage made just for you.</p>
+                <div style="margin-top:12px">
+                  <button class="reveal" id="surpriseBtn">Tap for a playful surprise</button>
+                </div>
+              </div>
+            </div>
+            <div style="width:220px;text-align:center">
+              <div style="font-size:72px">🎈</div>
+              <div style="color:var(--muted);margin-top:8px;font-weight:700">7 ✨ Months</div>
+            </div>
+          </div>
+          <div class="grid">
+            <div class="card">
+              <strong>How we met</strong>
+              <p style="color:var(--muted);margin-top:8px">It all started with your fries and giggle</p>
+            </div>
+            <div class="card">
+              <strong>Why I love you</strong>
+              <p style="color:var(--muted);margin-top:8px">Kind, adorable, loving, full of light — you make ordinary things feel like heaven for me.</p>
+            </div>
+            <div class="card">
+              <strong>7 small wins</strong>
+              <ol style="margin:10px 0 0 18px;color:var(--muted)">
+                <li>First laugh together</li>
+                <li>Our inside joke</li>
+                <li>Late-night talks</li>
+                <li>Our date</li>
+                <li>Ahem Ahem doing it over you</li>
+                <li>Watching shows together</li>
+                <li>Here & now</li>
+              </ol>
+            </div>
+            <div class="card">
+              <strong>Quick wish</strong>
+              <p style="color:var(--muted);margin-top:8px">May every month ahead be brighter than this one ✨ and that we get to live the life we want together and forever :)</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="timeline" class="page">
+          <h2 style="margin-top:6px">Our 7-month timeline</h2>
+          <div class="timeline">
+            <div class="timeline-item"><div class="dot"></div><div><strong>Month 1</strong><div style="color:var(--muted)">The first hello — butterflies included.</div></div></div>
+            <div class="timeline-item"><div class="dot"></div><div><strong>Month 2</strong><div style="color:var(--muted)">Inside jokes started forming.</div></div></div>
+            <div class="timeline-item"><div class="dot"></div><div><strong>Month 3</strong><div style="color:var(--muted)">We started watching shows together.</div></div></div>
+            <div class="timeline-item"><div class="dot"></div><div><strong>Month 4</strong><div style="color:var(--muted)">Shared playlists & silly nicknames.</div></div></div>
+            <div class="timeline-item"><div class="dot"></div><div><strong>Month 5</strong><div style="color:var(--muted)"> Distance started getting to us but we made it together.</div></div></div>
+            <div class="timeline-item"><div class="dot"></div><div><strong>Month 6</strong><div style="color:var(--muted)">That cozy night in — unforgettable.</div></div></div>
+            <div class="timeline-item"><div class="dot"></div><div><strong>Month 7</strong><div style="color:var(--muted)">Today — still smiling.</div></div></div>
+          </div>
+          <div style="margin-top:14px" class="card">
+            <strong>To many more years of us</strong>
+            <p style="color:var(--muted);margin-top:8px">I love you and will always be with you, even after death.</p>
+          </div>
+        </section>
+
+        <section id="letter" class="page">
+          <h2>For Evana — a little letter</h2>
+          <div class="letter">
+            <p>Evana,</p>	
+           <p>Seven months. Somehow it feels like time has flown by and stood still all at once. Every day with you has been its own little story — filled with laughter, warmth, comfort, and that quiet kind of love that doesn’t need grand words to be felt</p>
+
+<p>It’s crazy to think how much we’ve grown together in just these seven months — how we’ve learned each other’s moods, quirks, and unspoken thoughts. You’ve become not just someone I love, but someone who feels like home.</p>
+
+<p>I love the way you make ordinary days feel special. The way your presence can turn a rough moment into something I can handle. The way you make me want to be a better version of myself — not because you ask me to, but because you inspire me to.</p> 
+
+<p>Every memory we’ve made, from the small things to the unforgettable ones, has found a place in my heart. And when I look ahead, I see nothing but more laughter, more shared dreams, and more of us.</p>
+
+<p>So here’s to us — seven beautiful months down, and a lifetime to go. Thank you for being mine, for being you, and for choosing to share your world with me.</p>
+            <p style="margin-top:12px;font-weight:800">— with all my Heart, Your Kunji</p>
+          </div>
+        </section>
+
+        <section id="wishes" class="page">
+          <h2>Wishes & little games</h2>
+          <div class="card">
+            <strong>Make a wish</strong>
+            <p style="color:var(--muted)">Type a short wish below and press the confetti button to celebrate it.</p>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <input id="wishText" placeholder="Type your wish Darlinggg..." style="flex:1;padding:10px;border-radius:10px;border:1px solid #eee" />
+              <button class="reveal" id="wishBtn">Celebrate</button>
+            </div>
+          </div>
+
+          <div style="margin-top:12px" class="card">
+            <strong>Secret handshake</strong>
+            <p style="color:var(--muted)">Click the hearts in order: ❤️💜💛 — watch a little animation.</p>
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button class="heart">❤️</button>
+              <button class="heart">💜</button>
+              <button class="heart">💛</button>
+            </div>
+          </div>
+        </section>
+
+      </section>
+    </main>
+
+    <footer>
+      • Made with a lot of love •
+    </footer>
+  </div>
+
+  <script>
+    // simple page router
+    document.querySelectorAll('.navbtn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const target=btn.dataset.target;
+        document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+        document.getElementById(target).classList.add('show');
+      })
+    });
+
+    // confetti canvas (minimal) — lightweight particles
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let W, H, particles=[];
+    function resize(){W=canvas.width=canvas.clientWidth;H=canvas.height=canvas.clientHeight}
+    window.addEventListener('resize',resize);resize();
+    function spawn(n){for(let i=0;i<n;i++){particles.push({x:Math.random()*W,y:-10,vy:2+Math.random()*3,ax:(Math.random()-.5)*.05,rot:Math.random()*6,sz:6+Math.random()*8,color:['#ff6fcf','#ffd166','#8ad2ff','#a29bfe'][Math.floor(Math.random()*4)]})}}
+    function draw(){ctx.clearRect(0,0,W,H);for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.x+=p.ax;p.y+=p.vy;p.rot+=.1;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.color;ctx.fillRect(-p.sz/2,-p.sz/2,p.sz,p.sz);ctx.restore();if(p.y>H+20)particles.splice(i,1)}requestAnimationFrame(draw)}
+    draw();
+
+    // buttons to trigger confetti
+    document.getElementById('surpriseBtn').addEventListener('click',()=>{spawn(40)});
+    document.getElementById('wishBtn').addEventListener('click',()=>{const text=document.getElementById('wishText').value||'A bright month ahead!';spawn(45);alert('Wish added: "'+text+'" — imagine it sparkling ✨')});
+
+    // hearts sequence fun
+    const hearts=document.querySelectorAll('.heart');
+    let seq='';hearts.forEach((h,i)=>h.addEventListener('click',()=>{seq+=i;h.animate([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:300});if(seq.endsWith('012')){spawn(60);seq='';}}));
+
+    // small accessibility: keyboard navigation
+    document.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowUp'){navigate(-1)}if(e.key==='ArrowRight'||e.key==='ArrowDown'){navigate(1)}});
+    function navigate(dir){const tabs=Array.from(document.querySelectorAll('.navbtn'));const active=tabs.findIndex(t=>t.classList.contains('active'));let next=(active+dir+tabs.length)%tabs.length;tabs[next].click()}
+
+  </script>
+</body>
+</html>
+x	
